@@ -1,6 +1,6 @@
 {
   "version": "0.1.1-pr16.2",
-  "updated": "2026-11-07",
+  "updated": "2026-12-03",
   "hosted": "https://vientonorte.io/ops/skills/",
   "mcp": "https://contact.vientonorte.io/mcp",
   "api": "https://contact.vientonorte.io/api/skills",
@@ -136,12 +136,28 @@
       "local": "mounted/cierre-vn-hoy/SKILL.md"
     },
     {
+      "id": "code-review-vn",
+      "slash": "/code-review-vn",
+      "kind": "vn",
+      "public": true,
+      "mcp": true,
+      "local": "mounted/code-review-vn/SKILL.md"
+    },
+    {
       "id": "design-sprint-vn",
       "slash": "/design-sprint-vn",
       "kind": "vn",
       "public": true,
       "mcp": true,
       "local": "mounted/design-sprint-vn/SKILL.md"
+    },
+    {
+      "id": "deskflow-m5-w11",
+      "slash": "/deskflow-m5-w11",
+      "kind": "vn",
+      "public": true,
+      "mcp": true,
+      "local": "mounted/deskflow-m5-w11/SKILL.md"
     },
     {
       "id": "docs-vn",
@@ -248,6 +264,14 @@
       "local": "mounted/mcp-vn/SKILL.md"
     },
     {
+      "id": "monitor-correo-cal",
+      "slash": "/monitor-correo-cal",
+      "kind": "vn",
+      "public": true,
+      "mcp": true,
+      "local": "mounted/monitor-correo-cal/SKILL.md"
+    },
+    {
       "id": "notebooklm",
       "slash": "/notebooklm",
       "kind": "vn",
@@ -271,6 +295,14 @@
       "mcp": true,
       "hosted": "https://vientonorte.io/ops/skills/org-hygiene/SKILL.md",
       "local": "mounted/org-hygiene/SKILL.md"
+    },
+    {
+      "id": "pdf",
+      "slash": "/pdf",
+      "kind": "vn",
+      "public": true,
+      "mcp": true,
+      "local": "mounted/pdf/SKILL.md"
     },
     {
       "id": "perfil-ux-en-herramientas",
