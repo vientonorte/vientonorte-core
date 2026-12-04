@@ -1,6 +1,6 @@
 {
   "version": "0.1.1-pr16.2",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "hosted": "https://vientonorte.io/ops/skills/",
   "mcp": "https://contact.vientonorte.io/mcp",
   "api": "https://contact.vientonorte.io/api/skills",
@@ -52,6 +52,14 @@
       "public": true,
       "mcp": true,
       "local": "mounted/auditoria-previa-ssot/SKILL.md"
+    },
+    {
+      "id": "buffer-vn",
+      "slash": "/buffer-vn",
+      "kind": "vn",
+      "public": true,
+      "mcp": true,
+      "local": "mounted/buffer-vn/SKILL.md"
     },
     {
       "id": "canva-safari",
