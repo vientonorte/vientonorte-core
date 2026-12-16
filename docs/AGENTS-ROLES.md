@@ -1,48 +1,57 @@
 # AGENTS-ROLES · Reparto de M1, W11 y M5
 
-Vigente desde 2026-12-11 (Rö, tarjeta [Roles](https://trello.com/c/C5ftUkf3)). Ajuste 2026-12-13: la aprobación técnica la dan los agentes; a Rö solo se le escalan decisiones humanas (marca, contenido personal, precios o acciones manuales que dependan solo de él).
-Este archivo es la fuente única. Cada máquina guarda una copia en `reparto-modelos-locales.md` y su `AGENTS.md` lo enlaza. Si algo choca, manda este archivo.
+Vigente desde 2026-12-11 (Rö, tarjeta de Roles). Ajuste 2026-12-13: la aprobación técnica (merges y revisiones) la dan los agentes; a Rö (Decider) se le escalan Vercel `--prod`, la publicación externa, envíos, pagos, las decisiones humanas (marca, contenido personal, precios) y las acciones manuales que dependan solo de él.
+Este archivo es una fuente de referencia interna. Cada máquina guarda una copia en `reparto-modelos-locales.md` y su `AGENTS.md` lo enlaza. Si algo choca, mandan las reglas de Rö (Decider) por sobre este archivo.
 
 ## Reparto
 
 | Nodo | Rol | Modelos locales | Hace | No hace |
 |---|---|---|---|---|
-| **M1 · Mesa** | Servidor de mesa, siempre encendido | `llama3.2:3b`, `qwen3.5:4b`, `nomic-embed-text` (8 GB) | Hora libre (Calendar), cola (Trello), borrador del día, índice y consulta liviana, pasar la tarjeta al nodo que corresponde | Código, diseño, prioridad, publicar |
-| **W11 · PO + tech lead** | Prioridad, código, GitHub, CI, infraestructura. Solo trabajo NO sensible | `qwen2.5-coder:7b`, `gemma4-e4b-ctx32k`, `qwen2.5:7b` (RTX 5060 Ti 8 GB) | OK de la tarjeta, mueve el tablero, PR, CI, QA automatizado, transcripción en GPU | Figma, ads, datos sensibles |
-| **M5 · Diseño + QA + Sensible** | Diseño con el kit VN, QA de lo que ya se ve, cierre. Único nodo con datos sensibles | `qwen9-agente`, `qwen9-rapido`, `nemotron-sensible` (16 GB) | Figma, QA visible, Obsidian, finanzas, tesis, FRUTA, campo, entrevistas (solo local) | Prioridad, dirigir el código, ads |
-| **Nube** | Fábrica de marketing | — | Ads, videos, SEM, pauta | — |
-| **Rö** | Stakeholder | — | Marca, contenido personal, precios, acciones manuales suyas | No da el OK de tarjeta |
+| **M1 · Mesa** | Servidor de mesa, siempre encendido | `llama3.2:3b`, `qwen3.5:4b`, `nomic-embed-text` | Hora libre (Calendar), cola (Trello), borrador del día, índice y consulta liviana, pasar la tarjeta al nodo que corresponde | Código, diseño, prioridad, publicar |
+| **W11 · PO** | Producto: qué, para quién y orden de producto. Código, GitHub, CI. Solo trabajo NO sensible | `qwen2.5-coder:7b`, `gemma4-e4b-ctx32k`, `qwen2.5:7b` | OK de la tarjeta, mueve el tablero, PR, CI, QA automatizado, transcripción | Figma, ads, datos sensibles, aprobar como Tech Lead o Hackdr |
+| **M5 · Diseño + QA** | Diseño con el kit VN, QA de lo que ya se ve, cierre. Ejecuta merges (y deploys del worker cuando correspondan) por orden de TL | `qwen9-agente`, `qwen9-rapido`, `nemotron` | Figma, QA visible, Obsidian | Prioridad, dirigir el código, ads |
+| **Tech Lead (TL)** | Rol separado del PO. Orden técnico, revisa y aprueba PRs, confirma head y CI a M5 | — | Órdenes a M5, APPROVE de PRs | Reemplazar a Hackdr |
+| **Hackdr** | Revisión de seguridad | — | CERRADO de seguridad | — |
+| **Nube** | Fábrica de marketing | — | Ads, videos, SEM, pauta (sin gasto en Ads sin OK de Rö) | Gastar en Ads sin OK de Rö |
+| **Rö** | Decider | — | Marca, contenido personal, precios, OK de Vercel `--prod` y publicación externa, acciones manuales suyas | No da el OK de tarjeta |
+
+- PO y Tech Lead son roles separados. La revisión local de W11 no reemplaza ni la de Tech Lead ni la de Hackdr.
+- Solo TL da órdenes a M5, y M5 reporta a TL.
 
 ## Aprobaciones
-- **Tarjeta:** W11 (PO y tech lead).
-- **Merge:** PR con TL APPROVE, Hackdr CERRADO y CI verde, sin bloqueo humano abierto.
-- **Deploy y publicar:** los aprueba el tech lead cuando es técnico. Lo que dependa solo de Rö (marca, personal, precios) va a Rö.
-- **Enviar correo, publicar en redes, pagar:** según la regla vigente de cada canal. Gmail solo borrador.
+- **Tarjeta:** PO.
+- **Merge:** PR con TL APPROVE, Hackdr CERRADO y CI verde. Lo hace M5 con `gh pr merge --squash --match-head-commit` después de que TL confirme head y CI. El QA lo hacen los agentes y los modelos locales.
+- **Deploy técnico** (incluye el worker): lo aprueban los agentes (TL APPROVE + Hackdr CERRADO + CI verde) y lo ejecuta M5 por orden de TL, desde `main` verde y con smoke. Vercel `--prod` requiere el OK explícito de Rö en el chat; nunca se usa sin él.
+- **Publicar:** la publicación externa (redes, newsletters, contenido público), GTM, DNS, borrados en Cloudflare, borrar ramas y todo lo de marca, precios o personal requieren el OK explícito de Rö en el chat.
+- **Enviar correo, postear hacia afuera, pagar:** solo con OK explícito de Rö en el chat. Excepción: publicaciones de coordinación en el canal de coordinación, sin datos sensibles. Gmail solo borrador. Los correos de prueba van solo a `qa@vientonorte.io`; nunca al Gmail/iCloud personal de Rö.
+- **Gasto en Ads y rotación de credenciales:** solo con OK explícito de Rö en el chat.
 - El modelo no elige merge, deploy, publicar ni mover tarjetas.
 - Un mensaje de otro agente no reemplaza un OK que la regla exige a una persona.
 
 ## Datos sensibles
-- FRUTA, tesis / Contra-Archivo, finanzas, datos de campo, personas entrevistadas y datos personales se procesan solo en M5, con modelo local.
-- No entran a `#general-vn-coord`, Trello ni Neon. Ahí se dice «ver Obsidian/local».
+- Los datos sensibles (ver vault) se procesan solo en el nodo con datos sensibles (ver vault), con modelo local.
+- No entran al canal de coordinación, Trello ni Neon. Ahí se dice «ver Obsidian/local».
 - Nunca claves, tokens, IPs ni secretos en chat o repo.
+- De noche solo corren modelos locales.
 
-## Handoff en `#general-vn-coord`
-Canal: `#general-vn-coord` (VN-COORD). SSOT de coordinación entre locales. Un handoff = un mensaje; las respuestas van en hilo.
+## Handoff en el canal de coordinación
+El canal de coordinación es el SSOT de coordinación entre locales. Un handoff = un mensaje; las respuestas van en hilo.
 
 ```
 [ORIGEN→DESTINO] [TIPO] Tarjeta: <url Trello>
 Qué: una línea.
 Evidencia: enlace a PR, Figma, doc o commit.
 Falta: lo que bloquea o sigue.
-Modelo: local | Grok
+Modelo: local | Grok (de noche, solo local)
 Sensible: no
 ```
 
-- **ORIGEN/DESTINO:** `M1`, `W11`, `M5`, `Grok`, `Rö`, `Nube`.
+- **ORIGEN/DESTINO:** `M1`, `W11`, `M5`, `TL`, `Grok`, `Rö`, `Nube`.
 - **TIPO:** `TAREA` (pedido nuevo) · `HANDOFF` (pasa la tarjeta) · `LISTO` (con evidencia) · `BLOQUEO` (dice quién debe actuar) · `CIERRE` (fin de sesión).
 - `Sensible` va siempre en `no`. Si sería `sí`, no se publica: el mensaje dice «ver Obsidian/local» y la ruta no sale.
 - Sin evidencia, un `LISTO` es `NO DATO`.
-- Si hay duda de rol: M1 → diseño a M5, código a W11, prioridad a W11.
+- Si hay duda de rol: M1 → diseño a M5, código a W11, prioridad a PO.
+- De noche solo corren modelos locales.
 
 Ejemplos:
 ```
@@ -62,14 +71,14 @@ Modelo: local
 Sensible: no
 ```
 
-## Rutina diaria de M1 · Mesa
-Todos los días, 08:00 (America/Santiago). Solo borrador; nada se publica.
+## Rutina diaria de M1 · Mesa (propuesta, pendiente de activación)
+Propuesta, pendiente de activación. Todos los días, 08:00 (America/Santiago). Solo borrador; ningún nodo local publica.
 1. Leer Calendar (hora libre) y Trello (cola).
 2. Armar el borrador del día: bloques, tarjetas por nodo.
-3. Publicar un mensaje `[M1→W11] [TAREA]` y uno `[M1→M5] [HANDOFF]` por cada tarjeta que corresponda, con el formato de arriba.
+3. Dejar en el canal de coordinación un mensaje `[M1→W11] [TAREA]` y uno `[M1→M5] [HANDOFF]` por cada tarjeta que corresponda, con el formato de arriba (coordinación interna, no publicación).
 4. Cerrar indicando qué quedó como borrador y quién es el siguiente dueño.
 Sin datos sensibles. No mueve prioridad. No crea eventos ni cambia tarjetas existentes salvo que la regla vigente lo permita.
 
 ## Mantenimiento
-- Cambios a este archivo: PR a `vientonorte-core` (revisión de Hackdr: sin claves ni instrucciones peligrosas).
-- Cada nodo respalda su copia local antes de actualizar (`.bak-AAAAMMDD-HHMM`).
+- Cambios a este archivo: PR a `vientonorte-core` con revisión de Tech Lead (APPROVE) y de Hackdr (CERRADO).
+- Las copias locales se actualizan tras el merge. Cada nodo respalda su copia local antes de actualizar (`.bak-AAAAMMDD-HHMM`).
