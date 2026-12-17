@@ -9,7 +9,7 @@ Este archivo es una fuente de referencia interna. Cada máquina guarda una copia
 |---|---|---|---|---|
 | **M1 · Mesa** | Servidor de mesa, siempre encendido | `llama3.2:3b`, `qwen3.5:4b`, `nomic-embed-text` | Hora libre (Calendar), cola (Trello), borrador del día, índice y consulta liviana, pasar la tarjeta al nodo que corresponde | Código, diseño, prioridad, publicar |
 | **W11 · PO** | Producto: qué, para quién y orden de producto. Código, GitHub, CI. Solo trabajo NO sensible | `qwen2.5-coder:7b`, `gemma4-e4b-ctx32k`, `qwen2.5:7b` | OK de la tarjeta, mueve el tablero, PR, CI, QA automatizado, transcripción | Figma, ads, datos sensibles, aprobar como Tech Lead o Hackdr |
-| **M5 · Diseño + QA** | Diseño con el kit VN, QA de lo que ya se ve, cierre. Ejecuta merges (y deploys del worker cuando correspondan) por orden de TL | `qwen9-agente`, `qwen9-rapido`, `nemotron` | Figma, QA visible, Obsidian | Prioridad, dirigir el código, ads |
+| **M5 · Diseño + QA** | Diseño con el kit VN, QA de lo que ya se ve, cierre. Ejecuta merges (y deploys del worker cuando correspondan) por orden de TL | `qwen9-agente`, `qwen9-rapido`, modelo local sensible (ver vault) | Figma, QA visible, Obsidian | Prioridad, dirigir el código, ads |
 | **Tech Lead (TL)** | Rol separado del PO. Orden técnico, revisa y aprueba PRs, confirma head y CI a M5 | — | Órdenes a M5, APPROVE de PRs | Reemplazar a Hackdr |
 | **Hackdr** | Revisión de seguridad | — | CERRADO de seguridad | — |
 | **Nube** | Fábrica de marketing | — | Ads, videos, SEM, pauta (sin gasto en Ads sin OK de Rö) | Gastar en Ads sin OK de Rö |
@@ -30,6 +30,7 @@ Este archivo es una fuente de referencia interna. Cada máquina guarda una copia
 
 ## Datos sensibles
 - Los datos sensibles (ver vault) se procesan solo en el nodo con datos sensibles (ver vault), con modelo local.
+- Nunca `*:cloud` para datos sensibles.
 - No entran al canal de coordinación, Trello ni Neon. Ahí se dice «ver Obsidian/local».
 - Nunca claves, tokens, IPs ni secretos en chat o repo.
 - De noche solo corren modelos locales.
