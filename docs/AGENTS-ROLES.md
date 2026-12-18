@@ -7,7 +7,7 @@ Este archivo es una fuente de referencia interna. Cada máquina guarda una copia
 
 | Nodo | Rol | Modelos locales | Hace | No hace |
 |---|---|---|---|---|
-| **M1 · Mesa** | Servidor de mesa, siempre encendido | `llama3.2:3b`, `qwen3.5:4b`, `nomic-embed-text` | Hora libre (Calendar), cola (Trello), borrador del día, índice y consulta liviana, pasar la tarjeta al nodo que corresponde | Código, diseño, prioridad, publicar |
+| **M1 · Nodo siempre encendido (sin IA)** | Desde 2026-12-17: siempre encendido, tapa cerrada, sin trabajo de IA. Antes: servidor de mesa | — (sin modelos para trabajo) | Mantener Obsidian abierto y la sincronización del vault 24/7; chequeo liviano diario 05:30 (America/Santiago): disponibilidad HTTP de sitios, higiene básica de enlaces del vault y revisión de salidas nocturnas de W11 y M5; escribe solo su archivo en `00-sistema/estado-nodos/m1.md` | Trabajo de IA, código, diseño, prioridad, publicar |
 | **W11 · PO** | Producto: qué, para quién y orden de producto. Código, GitHub, CI. Solo trabajo NO sensible | `qwen2.5-coder:7b`, `gemma4-e4b-ctx32k`, `qwen2.5:7b` | OK de la tarjeta, mueve el tablero, PR, CI, QA automatizado, transcripción | Figma, ads, datos sensibles, aprobar como Tech Lead o Hackdr |
 | **M5 · Diseño + QA** | Diseño con el kit VN, QA de lo que ya se ve, cierre. Ejecuta merges (y deploys del worker cuando correspondan) por orden de TL | `qwen9-agente`, `qwen9-rapido`, modelo local sensible (ver vault) | Figma, QA visible, Obsidian | Prioridad, dirigir el código, ads |
 | **Tech Lead (TL)** | Rol separado del PO. Orden técnico, revisa y aprueba PRs, confirma head y CI a M5 | — | Órdenes a M5, APPROVE de PRs | Reemplazar a Hackdr |
@@ -17,6 +17,20 @@ Este archivo es una fuente de referencia interna. Cada máquina guarda una copia
 
 - PO y Tech Lead son roles separados. La revisión local de W11 no reemplaza ni la de Tech Lead ni la de Hackdr.
 - Solo TL da órdenes a M5, y M5 reporta a TL.
+
+## Reparto de rutinas (vigente desde 2026-12-17)
+Coordinación y reparto de rutinas a cargo de M5 (decisión de Rö, 2026-12-17). Se agrega sin borrar lo anterior.
+
+| Nodo | Rutinas | Límites |
+|---|---|---|
+| **W11** | Carga nocturna con modelos locales (`W11-Modo-Nocturno-Ollama`, 01:00–06:30 America/Santiago) | Respeta el modo Gaming y los juegos activos |
+| **M5 local** | `launchd` + `qwen9-agente`: `cierre-sprint-11` y `paquete-qa-vn` | No usa el planificador de OpenBot |
+| **M1** | Obsidian + sincronización del vault 24/7; chequeo liviano diario 05:30 (America/Santiago) | Sin trabajo de IA; solo lectura; escribe solo `00-sistema/estado-nodos/m1.md` |
+| **Nube** (Grok Bot + Gemini/Copilot) | Conectores sin acceso local seguro (Gmail borradores, Ads/GA4, Buffer) y decisiones de Rö | Ninguna rutina de la nube se pausa sin evidencia verificable y OK de Rö |
+
+- Cada nodo escribe solo su propio archivo en `00-sistema/estado-nodos/<nodo>.md`.
+- Tarjetas: `C5ftUkf3` (roles), `uW1b3uHp` (cerrada por cambio de rol de M1), `BfpWrFvS` (higiene de enlaces, asignada a M1), `jpAWqq2n` (coordinación entre nodos).
+- La «Rutina diaria de M1 · Mesa» de más abajo queda reemplazada por este reparto.
 
 ## Aprobaciones
 - **Tarjeta:** PO.
@@ -72,7 +86,7 @@ Modelo: local
 Sensible: no
 ```
 
-## Rutina diaria de M1 · Mesa (propuesta, pendiente de activación)
+## Rutina diaria de M1 · Mesa (propuesta, pendiente de activación; reemplazada el 2026-12-17, ver «Reparto de rutinas»)
 Propuesta, pendiente de activación. Todos los días, 08:00 (America/Santiago). Solo borrador; ningún nodo local publica.
 1. Leer Calendar (hora libre) y Trello (cola).
 2. Armar el borrador del día: bloques, tarjetas por nodo.
